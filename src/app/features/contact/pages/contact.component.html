@@ -1,3 +1,11 @@
+@if (sending) {
+  <div class="full-screen-loader" role="status" aria-live="polite">
+    <span class="spinner-border text-primary" aria-hidden="true"></span>
+    <span class="visually-hidden">Sending your enquiry...</span>
+    <p>Sending your enquiry...</p>
+  </div>
+}
+
 <section class="container-fluid bg-breadcrumb">
   <div class="container text-center py-5" style="max-width: 900px;">
     <h1 class="text-white display-4 mb-4">Contact Our Team</h1>
@@ -41,9 +49,10 @@
             </div>
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="tel" class="form-control border-0" id="contact-phone" formControlName="phone" placeholder="Phone">
+                <input type="tel" class="form-control border-0" id="contact-phone" formControlName="phone" placeholder="Phone" required>
                 <label for="contact-phone">Phone</label>
               </div>
+              <small class="text-danger" *ngIf="invalid('phone')">Phone number is required.</small>
             </div>
             <div class="col-md-6">
               <div class="form-floating">
@@ -79,6 +88,27 @@
           <p class="mb-0">Include the product name and required capacity in your message for a more useful response.</p>
         </div>
       </div>
+    </div>
+    <div class="contact-map mt-5">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-4 bg-white">
+        <div>
+          <h3 class="h4 mb-1">Find us on the map</h3>
+          <p class="mb-0">Visit Amrutdhara Enterprise.</p>
+        </div>
+        <a
+          class="btn btn-primary rounded-pill py-2 px-4"
+          href="https://maps.app.goo.gl/AF1Bum4AqizC5kd58"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Open in Google Maps</a>
+      </div>
+      <iframe
+        title="Amrutdhara Enterprise location on Google Maps"
+        src="https://maps.google.com/maps?q=23.055968,72.6657509&z=15&output=embed"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
     </div>
   </div>
 </section>

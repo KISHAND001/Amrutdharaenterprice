@@ -3,7 +3,7 @@ import {ContactRequest} from '../../../core/models/product.model';
 @Component({standalone:true,imports:[CommonModule,ReactiveFormsModule,RouterLink],templateUrl:'./contact.component.html'})
 export class ContactComponent{
 private fb=inject(FormBuilder);private api=inject(CatalogApiService);private route=inject(ActivatedRoute);
-form=this.fb.group({name:['',[Validators.required,Validators.maxLength(100)]],email:['',[Validators.required,Validators.email]],phone:[''],subject:['',[Validators.required]],message:['',[Validators.required,Validators.maxLength(2000)]]});
+form=this.fb.group({name:['',[Validators.required,Validators.maxLength(100)]],email:['',[Validators.required,Validators.email]],phone:['',[Validators.required]],subject:['',[Validators.required]],message:['',[Validators.required,Validators.maxLength(2000)]]});
 success='';error='';sending=false;
 constructor(){const p=this.route.snapshot.queryParamMap.get('product');if(p)this.form.patchValue({subject:p});}
 invalid(n:string){const c=this.form.get(n);return !!c&&c.invalid&&(c.touched||c.dirty);}
